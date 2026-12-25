@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Without Talking To Her</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;text-align:center}
+main{padding:2rem}
+h1{font-size:clamp(2rem,6vw,4rem)}
+#timer{font-size:clamp(1.5rem,5vw,3rem);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Time Without Talking To Her</h1>
+<p id="timer">Counting...</p>
+<p>Since December 24, 2026 at 3:12 PM (Asia/Dhaka)</p>
+</main>
+<script>
+const start=new Date("2026-12-24T15:12:00+06:00");
+function tick(){
+let s=Math.max(0,Math.floor((Date.now()-start)/1000));
+const d=Math.floor(s/86400);s%=86400;
+const h=Math.floor(s/3600);s%=3600;
+const m=Math.floor(s/60);const sec=s%60;
+document.getElementById("timer").textContent=d+" days, "+h+" hours, "+m+" minutes, "+sec+" seconds";
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
