@@ -1,32 +1,443 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time Without Talking To Her</title>
-<style>
-body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;text-align:center}
-main{padding:2rem}
-h1{font-size:clamp(2rem,6vw,4rem)}
-#timer{font-size:clamp(1.5rem,5vw,3rem);font-weight:700}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Without Talking To Her</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #07080f;
+      --bg-mid: #101322;
+      --accent-rose: #e899a8;
+      --accent-violet: #9d8df1;
+      --accent-gold: #f3cfa4;
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --text-main: #f5f5f7;
+      --text-muted: rgba(245, 245, 247, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 20% 20%, #1a1630 0%, transparent 45%),
+                  radial-gradient(circle at 80% 80%, #241426 0%, transparent 45%),
+                  linear-gradient(160deg, var(--bg-deep), var(--bg-mid));
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      padding: 1.5rem;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 14s ease-in-out infinite alternate;
+    }
+    .glow-1 {
+      width: 360px;
+      height: 360px;
+      background: #8e6bbf;
+      top: -80px;
+      left: -80px;
+    }
+    .glow-2 {
+      width: 420px;
+      height: 420px;
+      background: #c96480;
+      bottom: -120px;
+      right: -80px;
+      animation-delay: -7s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.12); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 780px);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      border-radius: 28px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(232, 153, 168, 0.1);
+      border: 1px solid rgba(232, 153, 168, 0.25);
+      color: var(--accent-rose);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      box-shadow: 0 0 10px var(--accent-rose);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ffffff 15%, #f2d5dc 60%, #c8bee8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(0.65rem, 2vw, 1.15rem);
+      margin-bottom: 2rem;
+    }
+
+    .time-card {
+      position: relative;
+      padding: clamp(1.1rem, 3vw, 1.65rem) 0.75rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .time-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(232, 153, 168, 0.3);
+    }
+
+    .time-value {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.8rem, 4.8vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.22s ease;
+    }
+
+    .time-value.pop {
+      transform: translateY(-2px) scale(1.04);
+      color: var(--accent-rose);
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-violet), var(--accent-rose));
+      transition: width 0.35s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stat-item strong {
+      color: var(--accent-gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .since {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .since time {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+    }
+
+    @media (max-width: 540px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-row {
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>Time Without Talking To Her</h1>
-<p id="timer">Counting...</p>
-<p>Since December 24, 2026 at 3:12 PM (Asia/Dhaka)</p>
-</main>
-<script>
-const start=new Date("2026-12-24T15:12:00+06:00");
-function tick(){
-let s=Math.max(0,Math.floor((Date.now()-start)/1000));
-const d=Math.floor(s/86400);s%=86400;
-const h=Math.floor(s/3600);s%=3600;
-const m=Math.floor(s/60);const sec=s%60;
-document.getElementById("timer").textContent=d+" days, "+h+" hours, "+m+" minutes, "+sec+" seconds";
-}
-tick();setInterval(tick,1000);
-</script>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="badge">
+      <span class="pulse-dot"></span>
+      <span>Still Counting</span>
+    </div>
+
+    <h1>Time Without Her</h1>
+    <p class="subtitle">Every quiet second since our last words</p>
+
+    <section class="timer-grid" aria-label="Elapsed time">
+      <div class="time-card">
+        <span class="time-value" id="days">0</span>
+        <span class="time-label" id="days-label">Days</span>
+        <div class="progress-track"><div class="progress-bar" id="bar-days"></div></div>
+      </div>
+      <div class="time-card">
+        <span class="time-value" id="hours">00</span>
+        <span class="time-label" id="hours-label">Hours</span>
+        <div class="progress-track"><div class="progress-bar" id="bar-hours"></div></div>
+      </div>
+      <div class="time-card">
+        <span class="time-value" id="minutes">00</span>
+        <span class="time-label" id="minutes-label">Minutes</span>
+        <div class="progress-track"><div class="progress-bar" id="bar-minutes"></div></div>
+      </div>
+      <div class="time-card">
+        <span class="time-value" id="seconds">00</span>
+        <span class="time-label" id="seconds-label">Seconds</span>
+        <div class="progress-track"><div class="progress-bar" id="bar-seconds"></div></div>
+      </div>
+    </section>
+
+    <div class="stats-row">
+      <span class="stat-item"><strong id="total-hours">0</strong> total hours</span>
+      <span class="stat-item"><strong id="total-seconds">0</strong> total seconds</span>
+      <span class="stat-item">~<strong id="heartbeats">0</strong> heartbeats apart</span>
+    </div>
+
+    <p class="since">
+      Since <time datetime="2026-12-24T15:12:00+06:00">December 24, 2026 at 3:12 PM</time> (Asia/Dhaka)
+    </p>
+  </main>
+
+  <script>
+    const start = new Date("2026-12-24T15:12:00+06:00");
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      daysLabel: document.getElementById("days-label"),
+      hoursLabel: document.getElementById("hours-label"),
+      minutesLabel: document.getElementById("minutes-label"),
+      secondsLabel: document.getElementById("seconds-label"),
+      barDays: document.getElementById("bar-days"),
+      barHours: document.getElementById("bar-hours"),
+      barMinutes: document.getElementById("bar-minutes"),
+      barSeconds: document.getElementById("bar-seconds"),
+      totalHours: document.getElementById("total-hours"),
+      totalSeconds: document.getElementById("total-seconds"),
+      heartbeats: document.getElementById("heartbeats")
+    };
+
+    const prev = {};
+
+    function updateValue(key, val) {
+      const str = String(val);
+      if (prev[key] !== str) {
+        els[key].textContent = str;
+        if (prev[key] !== undefined) {
+          els[key].classList.remove("pop");
+          void els[key].offsetWidth;
+          els[key].classList.add("pop");
+          setTimeout(() => els[key].classList.remove("pop"), 220);
+        }
+        prev[key] = str;
+      }
+    }
+
+    function tick() {
+      const totalSec = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+      let rem = totalSec;
+
+      const d = Math.floor(rem / 86400);
+      rem %= 86400;
+      const h = Math.floor(rem / 3600);
+      rem %= 3600;
+      const m = Math.floor(rem / 60);
+      const sec = rem % 60;
+
+      updateValue("days", d);
+      updateValue("hours", String(h).padStart(2, "0"));
+      updateValue("minutes", String(m).padStart(2, "0"));
+      updateValue("seconds", String(sec).padStart(2, "0"));
+
+      els.daysLabel.textContent = d === 1 ? "Day" : "Days";
+      els.hoursLabel.textContent = h === 1 ? "Hour" : "Hours";
+      els.minutesLabel.textContent = m === 1 ? "Minute" : "Minutes";
+      els.secondsLabel.textContent = sec === 1 ? "Second" : "Seconds";
+
+      els.barDays.style.width = ((d % 30) / 30 * 100).toFixed(1) + "%";
+      els.barHours.style.width = (h / 24 * 100).toFixed(1) + "%";
+      els.barMinutes.style.width = (m / 60 * 100).toFixed(1) + "%";
+      els.barSeconds.style.width = (sec / 60 * 100).toFixed(1) + "%";
+
+      els.totalHours.textContent = (totalSec / 3600).toFixed(1);
+      els.totalSeconds.textContent = totalSec.toLocaleString();
+      els.heartbeats.textContent = Math.floor(totalSec * 1.2).toLocaleString();
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      resize();
+      const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 18000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vy: -(Math.random() * 0.25 + 0.06),
+        vx: (Math.random() - 0.5) * 0.15,
+        alpha: Math.random() * 0.6 + 0.15,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += 0.015;
+        if (s.y < -5) s.y = canvas.height + 5;
+        if (s.x < -5) s.x = canvas.width + 5;
+        if (s.x > canvas.width + 5) s.x = -5;
+
+        const twinkle = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 215, 226, ${twinkle})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("resize", resize);
+      initStars();
+      drawStars();
+    }
+  </script>
 </body>
 </html>
